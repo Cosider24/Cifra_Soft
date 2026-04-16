@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Страница входа — Выбор роли</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="login-wrap">
+    <section style="max-width:980px;width:100%">
+      <h1 style="text-align:center">Цифра Софт: Система управления задачами</h1>
+      <p class="muted" style="text-align:center">Выберите роль для входа</p>
+      <div class="role-cards">
+        <article class="role-card" data-role="employee"><h3>Сотрудник</h3><p class="muted">Работа только со своими задачами</p></article>
+        <article class="role-card" data-role="manager"><h3>Руководитель</h3><p class="muted">Управление задачами отдела</p></article>
+        <article class="role-card" data-role="admin"><h3>Администратор</h3><p class="muted">Полный доступ по компании</p></article>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    getDb();
+    document.querySelectorAll(".role-card").forEach(c => c.onclick = () => loginAs(c.dataset.role));
+  </script>
+</body>
+</html>
